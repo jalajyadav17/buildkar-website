@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>buildKar — Everything Construction</title>
+<meta name="description" content="Verified construction workers in Gurugram. Masons, helpers, electricians — guaranteed on site by 7:30 AM. Book now."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0057B8;--blue-dark:#0046A0;--blue-deeper:#00357A;
+  --yellow:#F5C842;--yellow-dark:#D4A800;
+  --white:#FFFFFF;--off:#F4F7FB;
+  --text:#0F1117;--mid:#4B5563;--light:#9CA3AF;
+  --border:#E5E7EB;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,87,184,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.1)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:var(--white);text-decoration:none;letter-spacing:-0.5px}
+.logo span{color:var(--yellow)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--yellow);color:var(--blue-deeper)!important;padding:10px 20px;border-radius:8px;font-weight:700!important;font-size:14px!important;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--yellow-dark)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:white;border-radius:2px;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--blue-dark);padding:20px 24px;z-index:99;flex-direction:column;gap:16px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.mobile-menu.open{display:flex}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--blue);display:flex;align-items:center;padding-top:64px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:48px 48px}
+.hero-blob{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;background:rgba(255,255,255,0.04);border-radius:50%}
+.hero-blob2{position:absolute;right:200px;bottom:-200px;width:400px;height:400px;background:rgba(245,200,66,0.06);border-radius:50%}
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center;position:relative;z-index:1;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 14px;font-size:12px;color:rgba(255,255,255,0.85);font-weight:500;margin-bottom:20px;letter-spacing:0.5px}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.3)}}
+h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(40px,5vw,68px);line-height:1.05;color:var(--white);letter-spacing:-1px;margin-bottom:20px}
+h1 .yellow{color:var(--yellow)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--blue-deeper);padding:14px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--yellow-dark);transform:translateY(-1px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:var(--white);padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:all 0.2s;border:1px solid rgba(255,255,255,0.2);cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-secondary:hover{background:rgba(255,255,255,0.18)}
+.hero-trust{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.7);font-size:13px}
+.trust-icon{width:18px;height:18px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--blue-deeper);font-weight:700;flex-shrink:0}
+
+/* Booking card */
+.booking-card{background:var(--white);border-radius:20px;padding:32px;box-shadow:0 24px 64px rgba(0,0,0,0.2)}
+.booking-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:4px}
+.booking-card p{font-size:13px;color:var(--mid);margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--mid);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);transition:border-color 0.2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{height:72px;resize:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-submit{width:100%;background:var(--blue);color:white;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:background 0.2s;font-family:'DM Sans',sans-serif;margin-top:4px}
+.form-submit:hover{background:var(--blue-dark)}
+.form-note{font-size:11px;color:var(--light);text-align:center;margin-top:10px}
+.form-success{display:none;text-align:center;padding:20px}
+.form-success h4{font-family:'Sora',sans-serif;font-size:18px;color:var(--text);margin-bottom:8px}
+.form-success p{font-size:14px;color:var(--mid)}
+
+/* ── STATS ── */
+.stats{background:var(--blue-deeper);padding:48px 24px}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-item{text-align:center;padding:24px 16px;border-right:1px solid rgba(255,255,255,0.1)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;color:var(--yellow);line-height:1}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.65);margin-top:6px}
+
+/* ── HOW IT WORKS ── */
+.how{padding:96px 24px;background:var(--off)}
+.section-label{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--text);margin-bottom:16px;letter-spacing:-0.5px}
+.section-sub{font-size:16px;color:var(--mid);line-height:1.7;max-width:520px}
+.how-inner{max-width:1200px;margin:0 auto}
+.how-header{text-align:center;margin-bottom:64px}
+.how-header .section-sub{margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;align-items:start}
+.step-connector{position:absolute;top:28px;left:calc(10% + 24px);right:calc(10% + 24px);height:2px;background:linear-gradient(90deg,var(--blue),var(--yellow));z-index:0}
+.step{text-align:center;position:relative;z-index:1;padding:0 8px}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--blue);color:var(--white);font-family:'Sora',sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:4px solid var(--off)}
+.step:nth-child(5) .step-num{background:var(--yellow);color:var(--blue-deeper)}
+.step h4{font-family:'Sora',sans-serif;font-weight:700;font-size:14px;color:var(--text);margin-bottom:6px}
+.step p{font-size:12px;color:var(--mid);line-height:1.5}
+
+/* ── SKILLS ── */
+.skills{padding:96px 24px;background:var(--white)}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-header{margin-bottom:48px}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill-card{border:1.5px solid var(--border);border-radius:16px;padding:24px 20px;transition:all 0.25s;cursor:pointer;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;inset:0;background:var(--blue);opacity:0;transition:opacity 0.25s}
+.skill-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,87,184,0.12)}
+.skill-card:hover::before{opacity:0.03}
+.skill-icon{font-size:32px;margin-bottom:12px}
+.skill-name{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:var(--text);margin-bottom:4px}
+.skill-desc{font-size:13px;color:var(--mid);margin-bottom:12px;line-height:1.5}
+.skill-rate{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:var(--blue)}
+.skill-rate span{font-size:12px;font-weight:400;color:var(--light);font-family:'DM Sans',sans-serif}
+.skill-tier{position:absolute;top:16px;right:16px;background:var(--off);color:var(--mid);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:0.5px}
+
+/* ── WHY BUILDKAR ── */
+.why{padding:96px 24px;background:var(--blue);position:relative;overflow:hidden}
+.why-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px}
+.why-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.why-inner .section-label{color:var(--yellow)}
+.why-inner .section-title{color:var(--white)}
+.why-header{margin-bottom:56px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:28px 24px;transition:background 0.2s}
+.why-card:hover{background:rgba(255,255,255,0.11)}
+.why-card-icon{font-size:28px;margin-bottom:14px}
+.why-card h4{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:var(--white);margin-bottom:8px}
+.why-card p{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6}
+.why-card-badge{display:inline-block;background:var(--yellow);color:var(--blue-deeper);font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;margin-top:12px;letter-spacing:0.5px}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:96px 24px;background:var(--off)}
+.testimonials-inner{max-width:1200px;margin:0 auto}
+.testimonials-header{text-align:center;margin-bottom:56px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{background:var(--white);border-radius:16px;padding:28px;box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.tcard-stars{color:var(--yellow);font-size:16px;margin-bottom:12px;letter-spacing:2px}
+.tcard-text{font-size:14px;color:var(--mid);line-height:1.7;margin-bottom:20px;font-style:italic}
+.tcard-author{display:flex;align-items:center;gap:12px}
+.tcard-avatar{width:40px;height:40px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;color:var(--white);flex-shrink:0}
+.tcard-name{font-weight:600;font-size:14px;color:var(--text)}
+.tcard-role{font-size:12px;color:var(--light)}
+
+/* ── CONTACT ── */
+.contact{padding:96px 24px;background:var(--white)}
+.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-info h2{font-family:'Sora',sans-serif;font-weight:800;font-size:36px;color:var(--text);margin-bottom:16px;letter-spacing:-0.5px}
+.contact-info p{font-size:15px;color:var(--mid);line-height:1.7;margin-bottom:32px}
+.contact-methods{display:flex;flex-direction:column;gap:16px}
+.contact-method{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1.5px solid var(--border);border-radius:14px;text-decoration:none;transition:all 0.2s}
+.contact-method:hover{border-color:var(--blue);transform:translateX(4px)}
+.contact-method-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cm-wa{background:#E8F5E9}.cm-call{background:var(--off)}.cm-email{background:#FEF0E8}
+.contact-method-text strong{display:block;font-size:14px;font-weight:600;color:var(--text)}
+.contact-method-text span{font-size:13px;color:var(--mid)}
+
+/* ── FOOTER ── */
+footer{background:var(--blue-deeper);padding:48px 24px 32px;color:rgba(255,255,255,0.65)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:var(--white);margin-bottom:10px}
+.footer-logo span{color:var(--yellow)}
+.footer-tagline{font-size:13px;line-height:1.6;margin-bottom:20px}
+.footer-col h5{font-size:12px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:10px;transition:color 0.2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12px}
+
+/* ── STICKY WHATSAPP ── */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.wa-btn{width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);cursor:pointer;text-decoration:none;transition:transform 0.2s}
+.wa-btn:hover{transform:scale(1.1)}
+.wa-btn svg{width:28px;height:28px;fill:white}
+.wa-label{background:var(--text);color:white;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(8px);transition:all 0.2s}
+.wa-float:hover .wa-label{opacity:1;transform:translateX(0)}
+
+/* ── SUCCESS TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a1a;color:white;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:9999;transition:transform 0.3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .booking-card{order:-1}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.1)}
+  .steps{grid-template-columns:1fr 1fr;gap:24px}
+  .step-connector{display:none}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr;gap:48px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:560px){
+  .skills-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .btn-primary,.btn-secondary{justify-content:center}
+  .steps{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">build<span>Kar</span></a>
+    <div class="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#workers">Workers</a>
+      <a href="#why-us">Why us</a>
+      <a href="#contact">Contact</a>
+      <a href="#book" class="nav-cta">Book Workers →</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#how-it-works" onclick="toggleMenu()">How it works</a>
+  <a href="#workers" onclick="toggleMenu()">Workers & Rates</a>
+  <a href="#why-us" onclick="toggleMenu()">Why BuildKar</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#book" onclick="toggleMenu()" style="color:var(--yellow);font-weight:700">Book Workers →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="book">
+  <div class="hero-bg">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-blob"></div>
+    <div class="hero-blob2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge fade-up">
+        <span class="hero-badge-dot"></span>
+        Now live in Gurugram
+      </div>
+      <h1 class="fade-up" style="transition-delay:0.1s">
+        Verified workers.<br/>
+        On site by <span class="yellow">7:30 AM.</span><br/>
+        Guaranteed.
+      </h1>
+      <p class="hero-sub fade-up" style="transition-delay:0.2s">
+        Book skilled construction workers in minutes. Masons, helpers, electricians, plumbers — background-verified, ESIC covered, with a 2-hour replacement guarantee if anyone doesn't show.
+      </p>
+      <div class="hero-actions fade-up" style="transition-delay:0.3s">
+        <a href="https://wa.me/919800000000?text=Hi%20BuildKar%2C%20I%20need%20workers%20for%20my%20site" class="btn-primary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us Now
+        </a>
+        <a href="tel:+919800000000" class="btn-secondary">
+          📞 Call Us
+        </a>
+      </div>
+      <div class="hero-trust fade-up" style="transition-delay:0.4s">
+        <div class="trust-item"><div class="trust-icon">✓</div> ESIC Covered</div>
+        <div class="trust-item"><div class="trust-icon">✓</div> 2-hr Replacement SLA</div>
+        <div class="trust-item"><div class="trust-icon">✓</div> No advance payment</div>
+      </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="booking-card fade-up" style="transition-delay:0.2s" id="bookingCard">
+      <h3>Book Workers</h3>
+      <p>Get a callback within 2 hours</p>
+      <div id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="f-name" placeholder="Rahul Agarwal" required/>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" id="f-phone" placeholder="98100 XXXXX" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Site Address</label>
+          <input type="text" id="f-address" placeholder="Plot 12, Sector 57, Gurugram" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Skill Needed</label>
+            <select id="f-skill">
+              <option value="">Select skill</option>
+              <option>Mason</option>
+              <option>Helper</option>
+              <option>Electrician</option>
+              <option>Plumber</option>
+              <option>Semi-Skilled</option>
+              <option>Finishing / Tiles</option>
+              <option>Supervisor</option>
+              <option>Multiple skills</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>No. of Workers</label>
+            <select id="f-qty">
+              <option>1–3</option>
+              <option>4–8</option>
+              <option>9–15</option>
+              <option>16–30</option>
+              <option>30+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Start Date</label>
+          <input type="date" id="f-date"/>
+        </div>
+        <div class="form-group">
+          <label>Any specific requirements? (optional)</label>
+          <textarea id="f-notes" placeholder="e.g. RCC slab work, need experienced masons..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitBooking()">Request Booking →</button>
+        <p class="form-note">We'll call you back within 2 hours · No payment needed now</p>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div style="font-size:48px;margin-bottom:12px">✅</div>
+        <h4>Request Received!</h4>
+        <p>Our team will call you within 2 hours to confirm your booking.</p>
+        <p style="margin-top:12px;font-size:13px;color:#9CA3AF">Or WhatsApp us now for faster response</p>
+        <a href="https://wa.me/919800000000" target="_blank" style="display:inline-block;margin-top:16px;background:#25D366;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px">Open WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat-item fade-up">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Verified workers enrolled</div>
+    </div>
+    <div class="stat-item fade-up" style="transition-delay:0.1s">
+      <div class="stat-num">95%</div>
+      <div class="stat-label">Show-up rate guaranteed</div>
+    </div>
+    <div class="stat-item fade-up" style="transition-delay:0.2s">
+      <div class="stat-num">7:30</div>
+      <div class="stat-label">Workers on site daily</div>
+    </div>
+    <div class="stat-item fade-up" style="transition-delay:0.3s">
+      <div class="stat-num">2 hr</div>
+      <div class="stat-label">Replacement guarantee</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how-it-works">
+  <div class="how-inner">
+    <div class="how-header fade-up">
+      <div class="section-label">Simple process</div>
+      <h2 class="section-title">From booking to workers on site<br/>in under 24 hours</h2>
+      <p class="section-sub">No contractor drama. No naka trips at 6am. Just tell us what you need and we handle everything.</p>
+    </div>
+    <div class="steps">
+      <div class="step-connector"></div>
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h4>Tell us your need</h4>
+        <p>Skill type, quantity, start date — via this form, WhatsApp or call</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:0.1s">
+        <div class="step-num">2</div>
+        <h4>We match & confirm</h4>
+        <p>Our ops team calls back within 2 hours with verified worker profiles</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:0.2s">
+        <div class="step-num">3</div>
+        <h4>Workers arrive</h4>
+        <p>Verified workers report to your site by 7:30 AM on start date</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:0.3s">
+        <div class="step-num">4</div>
+        <h4>Live attendance</h4>
+        <p>Track who's checked in daily. No-show? Replacement within 2 hours</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:0.4s">
+        <div class="step-num">5</div>
+        <h4>Weekly invoice</h4>
+        <p>Clean GST invoice every week. Pay via UPI. No hidden charges</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKERS & RATES -->
+<section class="skills" id="workers">
+  <div class="skills-inner">
+    <div class="skills-header fade-up">
+      <div class="section-label">Workers & rates</div>
+      <h2 class="section-title">Every skill your site needs</h2>
+      <p class="section-sub" style="color:var(--mid)">All workers are background-verified, skill-assessed, and ESIC enrolled. Rates are fixed — no contractor negotiation.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <div class="skill-tier">T1</div>
+        <div class="skill-icon">🧱</div>
+        <div class="skill-name">Helper</div>
+        <div class="skill-desc">General labour, material carrying, site cleaning, digging support</div>
+        <div class="skill-rate">₹750 <span>/ worker / day</span></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:0.05s">
+        <div class="skill-tier">T2</div>
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">Semi-Skilled</div>
+        <div class="skill-desc">Bar bending, shuttering, scaffolding, concrete work</div>
+        <div class="skill-rate">₹1,050 <span>/ worker / day</span></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:0.1s">
+        <div class="skill-tier">T3</div>
+        <div class="skill-icon">🏗️</div>
+        <div class="skill-name">Mason</div>
+        <div class="skill-desc">Brickwork, plaster, RCC slab, concrete finishing</div>
+        <div class="skill-rate">₹1,350 <span>/ worker / day</span></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:0.15s">
+        <div class="skill-tier">T3</div>
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Electrician</div>
+        <div class="skill-desc">Wiring, panel work, conduit, fixture installation</div>
+        <div class="skill-rate">₹1,350 <span>/ worker / day</span></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:0.2s">
+        <div class="skill-tier">T3</div>
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Plumber</div>
+        <div class="skill-desc">Pipes, fittings, drainage, bathroom fixtures</div>
+        <div class="skill-rate">₹1,350 <span>/ worker / day</span></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:0.25s">
+        <div class="skill-tier">T3</div>
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Finishing</div>
+        <div class="skill-desc">Tiles, paint, POP work, flooring, polishing</div>
+        <div class="skill-rate">₹1,350 <span>/ worker / day</span></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:0.3s">
+        <div class="skill-tier">T4</div>
+        <div class="skill-icon">📋</div>
+        <div class="skill-name">Supervisor</div>
+        <div class="skill-desc">Site foreman, team management, quality oversight</div>
+        <div class="skill-rate">₹1,900 <span>/ worker / day</span></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:0.35s;background:var(--blue);border-color:var(--blue);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:default">
+        <div class="skill-icon">✨</div>
+        <div class="skill-name" style="color:white">Need multiple skills?</div>
+        <div class="skill-desc" style="color:rgba(255,255,255,0.7);margin-bottom:16px">Tell us your full requirement and we'll put together the right team</div>
+        <a href="#book" class="btn-primary" style="font-size:13px;padding:10px 18px">Get a quote →</a>
+      </div>
+    </div>
+    <p style="margin-top:20px;font-size:12px;color:var(--light);text-align:center">All rates include ESIC coverage, skill verification, and show-up guarantee. GST extra at 18%.</p>
+  </div>
+</section>
+
+<!-- WHY BUILDKAR -->
+<section class="why" id="why-us">
+  <div class="why-inner">
+    <div class="why-header fade-up">
+      <div class="section-label">Why buildKar</div>
+      <h2 class="section-title">We've fixed every problem<br/>with the old system</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-card-icon">⏰</div>
+        <h4>No more naka trips</h4>
+        <p>Stop driving to Sheetla Mata Road at 6am hoping workers show up. Book the night before, workers arrive at 7:30 AM.</p>
+        <span class="why-card-badge">SAVES 2 HRS DAILY</span>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.1s">
+        <div class="why-card-icon">🛡️</div>
+        <h4>2-hour replacement SLA</h4>
+        <p>If any worker doesn't show up, we deploy a replacement from our buffer pool within 2 hours. You're never left stranded.</p>
+        <span class="why-card-badge">INDUSTRY FIRST</span>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.2s">
+        <div class="why-card-icon">✅</div>
+        <h4>Skill-verified workers</h4>
+        <p>Every mason, electrician, and plumber is assessed before joining us. You get what you book — no surprises on site.</p>
+        <span class="why-card-badge">4-TIER SYSTEM</span>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.1s">
+        <div class="why-card-icon">🏥</div>
+        <h4>ESIC covered — zero liability</h4>
+        <p>All workers are enrolled under ESIC from day one. If anything happens on site, you have zero medical or legal liability.</p>
+        <span class="why-card-badge">FULLY COMPLIANT</span>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.2s">
+        <div class="why-card-icon">💰</div>
+        <h4>Transparent fixed pricing</h4>
+        <p>Published rate card. No contractor markup. No haggling. No hidden charges. GST-compliant invoice every week.</p>
+        <span class="why-card-badge">UP TO 40% CHEAPER</span>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:0.3s">
+        <div class="why-card-icon">📱</div>
+        <h4>Track attendance live</h4>
+        <p>Know exactly who checked in at your site every morning — without being physically present. Full daily report via WhatsApp.</p>
+        <span class="why-card-badge">DAILY REPORTS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header fade-up">
+      <div class="section-label">What clients say</div>
+      <h2 class="section-title">Gurugram builders trust buildKar</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="tcard fade-up">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">"I used to spend every morning at the naka, bargaining with contractors. Now I WhatsApp BuildKar the night before and 8 masons are on site at 7:30. Game changer for my Sector 57 villa project."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">R</div>
+          <div><div class="tcard-name">Rahul Agarwal</div><div class="tcard-role">Villa Builder, Sector 57</div></div>
+        </div>
+      </div>
+      <div class="tcard fade-up" style="transition-delay:0.1s">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">"One of my masons didn't show up on a critical RCC slab day. BuildKar had a replacement on site within 90 minutes. I've never seen this from any contractor in 10 years of building."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">S</div>
+          <div><div class="tcard-name">Sunita Sharma</div><div class="tcard-role">Builder Floor Developer, Sector 10</div></div>
+        </div>
+      </div>
+      <div class="tcard fade-up" style="transition-delay:0.2s">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-text">"The GST invoice and ESIC coverage was the deciding factor for me. My accountant kept asking for compliant bills from labour — BuildKar solved that completely. Professional system."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">A</div>
+          <div><div class="tcard-name">Amit Khanna</div><div class="tcard-role">Commercial Developer, SPR Road</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info fade-up">
+      <div class="section-label">Get in touch</div>
+      <h2>Talk to us before you book</h2>
+      <p>Have a large or complex requirement? Tell us your full project scope — we'll put together the right team, right zone, right timeline. No obligation.</p>
+      <div class="contact-methods">
+        <a href="https://wa.me/919800000000?text=Hi%20BuildKar%2C%20I%20need%20workers" target="_blank" class="contact-method">
+          <div class="contact-method-icon cm-wa">💬</div>
+          <div class="contact-method-text">
+            <strong>WhatsApp Us</strong>
+            <span>+91 98XXX XXXXX — fastest response</span>
+          </div>
+        </a>
+        <a href="tel:+919800000000" class="contact-method">
+          <div class="contact-method-icon cm-call">📞</div>
+          <div class="contact-method-text">
+            <strong>Call Us</strong>
+            <span>+91 98XXX XXXXX — 6 AM to 8 PM daily</span>
+          </div>
+        </a>
+        <a href="mailto:hello@buildkar.in" class="contact-method">
+          <div class="contact-method-icon cm-email">✉️</div>
+          <div class="contact-method-text">
+            <strong>Email</strong>
+            <span>hello@buildkar.in</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.15s">
+      <div style="background:var(--off);border-radius:20px;padding:32px">
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;margin-bottom:6px">Service Area</h3>
+        <p style="font-size:13px;color:var(--mid);margin-bottom:20px">Currently serving all of Gurugram</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+            <span style="background:var(--blue);color:white;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">A</span>
+            <span>Zone A — Central Gurugram (Sectors 40–56, DLF)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+            <span style="background:var(--blue);color:white;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">B</span>
+            <span>Zone B — Southern Peripheral Road belt</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+            <span style="background:var(--blue);color:white;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">C</span>
+            <span>Zone C — New Gurgaon (Sectors 82–95)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+            <span style="background:var(--blue);color:white;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">D</span>
+            <span>Zone D — Dwarka Expressway corridor</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+            <span style="background:var(--blue);color:white;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">E</span>
+            <span>Zone E — Sohna Road</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:14px;background:var(--blue);border-radius:12px;color:white;font-size:13px">
+          📍 <strong>Expanding to Delhi & Noida</strong> — Q3 2025. Join the waitlist via WhatsApp.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">build<span>Kar</span></div>
+        <p class="footer-tagline">Everything construction. Verified workers on demand across Gurugram. ESIC covered. Show-up guaranteed.</p>
+        <a href="https://wa.me/919800000000" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700">
+          💬 WhatsApp Us
+        </a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#workers">Masons</a>
+        <a href="#workers">Helpers</a>
+        <a href="#workers">Electricians</a>
+        <a href="#workers">Plumbers</a>
+        <a href="#workers">Supervisors</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#why-us">Why BuildKar</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact us</a>
+        <a href="#">For Workers</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="tel:+919800000000">+91 98XXX XXXXX</a>
+        <a href="mailto:hello@buildkar.in">hello@buildkar.in</a>
+        <a href="#">Gurugram, Haryana</a>
+        <a href="#">buildkar.in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BuildKar. All rights reserved. Made in Gurugram 🇮🇳</p>
+      <p>ESIC Registered · GST Compliant · Startup India Registered</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <span class="wa-label">Chat on WhatsApp</span>
+  <a class="wa-btn" href="https://wa.me/919800000000?text=Hi%20BuildKar%2C%20I%20need%20workers%20for%20my%20site" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open')
+}
+
+function submitBooking(){
+  const name=document.getElementById('f-name').value.trim()
+  const phone=document.getElementById('f-phone').value.trim()
+  const address=document.getElementById('f-address').value.trim()
+  const skill=document.getElementById('f-skill').value
+  if(!name||!phone||!address||!skill){
+    showToast('Please fill in all required fields')
+    return
+  }
+  if(phone.replace(/\D/g,'').length<10){
+    showToast('Please enter a valid 10-digit mobile number')
+    return
+  }
+  document.getElementById('bookingForm').style.display='none'
+  document.getElementById('formSuccess').style.display='block'
+  const msg=`Hi BuildKar! I need workers.\n\nName: ${name}\nPhone: ${phone}\nSite: ${address}\nSkill: ${skill}\nQty: ${document.getElementById('f-qty').value}\nStart: ${document.getElementById('f-date').value||'ASAP'}\nNotes: ${document.getElementById('f-notes').value||'None'}`
+  setTimeout(()=>{
+    window.open(`https://wa.me/919800000000?text=${encodeURIComponent(msg)}`,'_blank')
+  },1500)
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast')
+  t.textContent=msg
+  t.classList.add('show')
+  setTimeout(()=>t.classList.remove('show'),3000)
+}
+
+// Set min date to tomorrow
+const d=new Date();d.setDate(d.getDate()+1)
+document.getElementById('f-date').min=d.toISOString().split('T')[0]
+
+// Intersection observer for fade-up animations
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.1})
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el))
+
+// Trigger hero animations on load
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.hero .fade-up').forEach(el=>el.classList.add('visible'))
+})
+</script>
+</body>
+</html>
